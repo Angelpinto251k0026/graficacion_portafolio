@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EVI 3D - Ingeniería en Sistemas Computacionales</title>
+    <link rel="stylesheet" href="./style.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <!-- Interfaz HUD -->
+    <div id="hud">
+      <header class="top-bar">
+        <div>
+          <h1>Pabellón Tecnológico ISC · EVI 3D</h1>
+          <p>Clic + arrastrar: mirar | WASD / Flechas: moverse | Clic en objetos: interactuar</p>
+        </div>
+        <button id="btn-auto-tour" class="btn primary">▶ Recorrido Guiado</button>
+      </header>
+
+      <!-- Navegación entre estaciones -->
+      <nav class="stations-nav">
+        <button class="btn" data-stop="0">0. Identidad</button>
+        <button class="btn" data-stop="1">1. Lab. Software</button>
+        <button class="btn" data-stop="2">2. Taller IoT y Robótica</button>
+        <button class="btn" data-stop="3">3. Ciberseguridad</button>
+      </nav>
+
+      <!-- Tarjeta informativa al hacer clic en objetos 3D -->
+      <aside id="info-card" class="info-card hidden">
+        <button id="close-card" class="close-btn">✕</button>
+        <span id="card-tag" class="tag">Estación</span>
+        <h2 id="card-title">Título</h2>
+        <p id="card-desc">Descripción detallada del elemento seleccionado.</p>
+      </aside>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
